@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero, { CtaBand } from "@/components/site/PageHero";
+import JsonLd, { crumbs } from "@/components/site/JsonLd";
 import { technologies, internships } from "@/lib/company";
 
 export const generateStaticParams = () => technologies.map((t) => ({ slug: t.slug }));
@@ -15,6 +16,7 @@ export default function Tech({ params }: { params: { slug: string } }) {
   const related = internships.filter((i) => t.name.toLowerCase().includes(i.domain.toLowerCase()) || i.title.toLowerCase().includes(t.name.split(" ")[0].toLowerCase())).slice(0, 3);
   return (
     <>
+      <JsonLd data={crumbs([["Technologies", "/technologies"], [t.name, `/technologies/${t.slug}`]])} />
       <PageHero kicker={`Technology · ${t.short}`} title={t.name} sub={t.intro} ctas={[["/training", "View training"], ["/internships", "Internships", "ghost"]]} />
       <section className="section">
         <div className="wrap grid gap-6 md:grid-cols-2">

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/site/PageHero";
+import JsonLd, { crumbs, courseLd } from "@/components/site/JsonLd";
 import { internships, internshipModes, internshipDurations, FEE_NOTE } from "@/lib/company";
 
 export const generateStaticParams = () => internships.map((i) => ({ slug: i.slug }));
@@ -26,6 +27,7 @@ export default function InternshipDetail({ params }: { params: { slug: string } 
   ];
   return (
     <>
+      <JsonLd data={[crumbs([["Internships", "/internships"], [i.title, `/internships/${i.slug}`]]), courseLd(i.title, i.description, `/internships/${i.slug}`)]} />
       <PageHero kicker={`Internship · ${i.domain}`} title={i.title} sub={i.description} ctas={[[`/internships/apply?domain=${i.slug}`, "Apply for this internship"], ["/internships", "All internships", "ghost"]]} />
       <section className="section">
         <div className="wrap grid gap-8 lg:grid-cols-[1.4fr_1fr]">

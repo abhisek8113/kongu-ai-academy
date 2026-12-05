@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/SiteNav";
-import { BRAND, internships } from "@/lib/company";
+import { BRAND } from "@/lib/company";
+import { landings } from "@/lib/landing";
 
 const cols: [string, [string, string][]][] = [
   ["Company", [["/about", "About Us"], ["/team", "Our Team"], ["/services", "Services"], ["/projects", "Projects & Research"], ["/contact", "Contact Us"]]],
@@ -33,7 +34,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap relative border-t border-rule py-5">
-        <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mute">{internships.slice(0, 8).map((i) => <Link key={i.slug} href={`/internships/${i.slug}`} className="hover:text-ink">{i.title}</Link>)}</p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mute">{landings.map((l) => <Link key={l.slug} href={`/${l.slug}`} className="hover:text-ink">{l.keyword}</Link>)}</p>
       </div>
       <div className="wrap relative flex flex-wrap justify-between gap-3 border-t border-rule py-6 text-xs text-mute">
         <span>© {new Date().getFullYear()} Kongu A2 Technologies. All rights reserved.</span>
