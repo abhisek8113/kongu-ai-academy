@@ -40,7 +40,7 @@ export default function Checkout({ plan, planName, enabled }: { plan: string; pl
       const o = await r.json(); if (!r.ok) throw new Error(o.error);
       await loadRzp();
       const rzp = new window.Razorpay({
-        key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR", name: "Kongu AI Academy", description: o.planName, prefill: { email: o.email },
+        key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR", name: "Kongu A2 Technologies", description: o.planName, prefill: { email: o.email },
         theme: { color: "#386BFF" },
         handler: async (resp: any) => {
           setMsg("Verifying payment…");

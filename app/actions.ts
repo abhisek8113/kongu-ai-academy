@@ -53,7 +53,7 @@ export async function signUp(_: unknown, f: FormData) {
     },
   });
   if (error) return { error: error.message };
-  if (!data.session) return { ok: "Account created. Confirm your email, then wait for Kongu AI Academy to approve your account — you'll be able to track labs and enrol once approved." };
+  if (!data.session) return { ok: "Account created. Confirm your email, then wait for Kongu A2 Technologies to approve your account — you'll be able to track labs and enrol once approved." };
   redirect("/dashboard");
 }
 
@@ -233,7 +233,7 @@ export async function replyToTicket(f: FormData) {
   const isAdmin = profile?.role === "admin";
   const internal = isAdmin && s(f, "internal") === "1";
   await supabase.from("support_ticket_messages").insert({
-    ticket_id: id, author_id: user.id, author_name: isAdmin ? "Kongu AI Academy" : profile?.full_name || user.email, body, internal,
+    ticket_id: id, author_id: user.id, author_name: isAdmin ? "Kongu A2 Technologies" : profile?.full_name || user.email, body, internal,
   });
   if (isAdmin) await logActivity(supabase, user, internal ? "admin_ticket_note" : "admin_ticket_reply", { id });
   revalidatePath(isAdmin ? `/admin/issues/${id}` : `/dashboard/issues/${id}`);
@@ -425,4 +425,107 @@ export async function adminSetPassword(_: unknown, f: FormData) {
   if (error) return { error: error.message };
   await logActivity(supabase, user, "admin_password_reset", { target: id, via: "set" });
   return { ok: true, password, email: prof.email };
+}
+
+// ───────────── Kongu A2 Technologies: leads & internships ─────────────
+const KINDS = ["general", "college", "workshop", "internship", "corporate", "service", "partner"];
+
+/** Every company enquiry form (general, college, workshop, corporate, service, partner) posts here. */
+export async function submitLead(_: unknown, f: FormData) {
+  if (s(f, "website") || Date.now() - Number(s(f, "started") || 0) < 2500) return { ok: "Thank you! We'll get back to you within 48 hours." };
+  const kind = KINDS.includes(s(f, "kind")) ? s(f, "kind") : "general";
+  const name = s(f, "name").slice(0, 80), phone = s(f, "phone").replace(/[^\d+]/g, ""), email = s(f, "email").slice(0, 120);
+  const institution = s(f, "institution").slice(0, 120) || "Individual";
+  const fields: Record<string, string> = {};
+  if (name.length < 2) fields.name = "Please enter your name.";
+  if (!/^(\+?91)?[6-9]\d{9}$/.test(phone)) fields.phone = "Enter a valid 10-digit Indian mobile number.";
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = "Enter a valid email address.";
+  const participants = s(f, "participants") ? parseInt(s(f, "participants")) : null;
+  if (participants !== null && (!Number.isFinite(participants) || participants < 1 || participants > 5000)) fields.participants = "1–5000";
+  if (Object.keys(fields).length) return { error: "Please check the highlighted fields.", fields };
+  const interest = (s(f, "interest") || kind).slice(0, 80);
+  const message = [s(f, "preferred_date") && `Preferred date: ${s(f, "preferred_date")}`, s(f, "message").slice(0, 1500)].filter(Boolean).join("\n") || null;
+  const supabase = createClient();
+  const row = { name, phone, institution, email: email || null, interest, participants, message };
+  let { error } = await supabase.from("enquiries").insert({ ...row, kind });
+  if (error && /kind/.test(error.message)) ({ error } = await supabase.from("enquiries").insert({ ...row, interest: `[${kind}] ${interest}`.slice(0, 80) }));
+  if (error) return { error: "We couldn't save your enquiry. Please WhatsApp +91 95145 24599 and we'll respond directly." };
+  const { data: { user } } = await supabase.auth.getUser();
+  await logActivity(supabase, user, "enquiry", { institution, interest, kind }, name);
+  return { ok: "Thank you! Our team will contact you within 48 hours." };
+}
+
+function appCode() {
+  const y = new Date().getFullYear().toString().slice(2);
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(6))).map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
+  return `KA2-${y}-${r}`;
+}
+
+export async function applyInternship(_: unknown, f: FormData) {
+  if (s(f, "website") || Date.now() - Number(s(f, "started") || 0) < 3000) return { error: "Please try again." };
+  const v = (k: string, n = 120) => s(f, k).slice(0, n);
+  const name = v("name", 80), email = v("email"), phone = s(f, "phone").replace(/[^\d+]/g, ""), college = v("college"), domain = v("domain", 80);
+  const fields: Record<string, string> = {};
+  if (name.length < 2) fields.name = "Please enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = "Enter a valid email address.";
+  if (!/^(\+?91)?[6-9]\d{9}$/.test(phone)) fields.phone = "Enter a valid 10-digit Indian mobile number.";
+  if (college.length < 2) fields.college = "Please enter your college.";
+  if (!domain) fields.domain = "Choose an internship domain.";
+  const file = f.get("resume");
+  const hasFile = file instanceof File && file.size > 0;
+  if (hasFile && (file.type !== "application/pdf" || file.size > 2 * 1024 * 1024)) fields.resume = "Upload a PDF under 2 MB.";
+  if (Object.keys(fields).length) return { error: "Please check the highlighted fields.", fields };
+
+  const supabase = createClient();
+  const app_code = appCode();
+  let resume_path: string | null = null;
+  if (hasFile) {
+    resume_path = `${new Date().toISOString().slice(0, 7)}/${app_code}.pdf`;
+    const up = await supabase.storage.from("resumes").upload(resume_path, file as File, { contentType: "application/pdf", upsert: false });
+    if (up.error) return { error: "Your resume couldn't be uploaded. Try again, or submit without it and email it to abhisekmurugesan@gmail.com." };
+  }
+  const { error } = await supabase.from("internship_applications").insert({
+    app_code, name, email, phone, college, domain, resume_path,
+    department: v("department") || null, degree: v("degree") || null, current_year: v("current_year", 20) || null,
+    mode: v("mode", 20) || null, duration: v("duration", 20) || null, notes: v("notes", 1500) || null,
+  });
+  if (error) return { error: "We couldn't save your application. Please WhatsApp +91 95145 24599." };
+  const { data: { user } } = await supabase.auth.getUser();
+  await logActivity(supabase, user, "internship_apply", { domain, college, code: app_code }, name);
+  return { ok: app_code };
+}
+
+export async function checkApplication(_: unknown, f: FormData) {
+  const supabase = createClient();
+  const { data, error } = await supabase.rpc("application_status", { code: s(f, "code"), mail: s(f, "email") });
+  if (error || !data?.length) return { error: "No application matches that ID and email." };
+  return { app: data[0] as { app_code: string; domain: string; status: string; created_at: string } };
+}
+
+export async function updateApplication(f: FormData) {
+  const { supabase, user } = await requireAdmin();
+  const status = s(f, "status"), admin_note = s(f, "admin_note").slice(0, 1000) || null;
+  await supabase.from("internship_applications").update({ status, admin_note, updated_at: new Date().toISOString() }).eq("id", Number(f.get("id")));
+  await logActivity(supabase, user, "admin_application", { code: s(f, "code"), status });
+  revalidatePath("/admin/internships");
+}
+
+export async function saveCollaboration(f: FormData) {
+  const { supabase } = await requireAdmin();
+  const row = {
+    institution: s(f, "institution").slice(0, 160), city: s(f, "city") || null, title: s(f, "title").slice(0, 200),
+    detail: s(f, "detail").slice(0, 2000) || null, held_on: s(f, "held_on") || null,
+    photo_url: s(f, "photo_url") || null, video_url: s(f, "video_url") || null, published: f.get("published") === "on",
+  };
+  if (!row.institution || !row.title) return;
+  const id = Number(f.get("id") || 0);
+  if (id) await supabase.from("collaborations").update(row).eq("id", id);
+  else await supabase.from("collaborations").insert(row);
+  revalidatePath("/admin/collaborations"); revalidatePath("/collaborations");
+}
+
+export async function deleteCollaboration(f: FormData) {
+  const { supabase } = await requireAdmin();
+  await supabase.from("collaborations").delete().eq("id", Number(f.get("id")));
+  revalidatePath("/admin/collaborations"); revalidatePath("/collaborations");
 }

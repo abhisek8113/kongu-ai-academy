@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { courses } from "@/lib/courseLabs";
 
-export const metadata = { title: "Learning Resources", description: "Free lessons, notebooks, datasets and in-browser playgrounds from Kongu AI Academy." };
+export const metadata = { title: "Learning Resources", description: "Free lessons, notebooks, datasets and in-browser playgrounds from Kongu A2 Technologies." };
 
 export default function Resources() {
   return (

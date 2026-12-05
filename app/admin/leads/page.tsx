@@ -24,7 +24,7 @@ export default async function LeadsPage() {
                 <td>{l.name}{l.message && <div className="text-xs text-mute">{l.message}</div>}</td>
                 <td>{l.institution}</td>
                 <td className="whitespace-nowrap"><a className="underline" href={`https://wa.me/91${String(l.phone).replace(/\D/g, "").slice(-10)}`}>{l.phone}</a>{l.email && <div className="text-xs">{l.email}</div>}</td>
-                <td>{l.interest}</td>
+                <td>{l.kind && <span className="pill mb-1">{l.kind}</span>}<div>{l.interest}</div></td>
                 <td>{l.participants ?? "—"}</td>
                 <td>
                   <form action={updateEnquiryStatus} className="flex gap-1">

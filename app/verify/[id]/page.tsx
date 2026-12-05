@@ -18,7 +18,7 @@ export default async function VerifyId({ params }: { params: { id: string } }) {
           <div className="pill bg-green-700 text-white">Verified</div>
           <h1 className="mt-3 text-3xl font-semibold">{cert.recipient_name}</h1>
           <p className="mt-2 text-lg">completed <b>{cert.programme}</b></p>
-          <p className="mt-1 text-mute">{cert.institution ? `${cert.institution} · ` : ""}Issued {cert.issued_on} by Kongu AI Academy</p>
+          <p className="mt-1 text-mute">{cert.institution ? `${cert.institution} · ` : ""}Issued {cert.issued_on} by Kongu A2 Technologies</p>
           <p className="mt-4 text-sm text-mute">Certificate ID {cert.id}</p>
         </div>
       ) : (

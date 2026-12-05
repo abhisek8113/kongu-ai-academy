@@ -14,7 +14,7 @@ export default function AuthForm({ mode, next, notice, portal = "student" }: { m
   return (
     <form action={action} className="card grid gap-4 p-7">
       <div>
-        <p className={`kicker ${admin ? "text-gold" : ""}`}>{admin ? "Administrator console" : mode === "login" ? "Student login" : "Join Kongu AI Academy"}</p>
+        <p className={`kicker ${admin ? "text-gold" : ""}`}>{admin ? "Administrator console" : mode === "login" ? "Student login" : "Join Kongu A2 Technologies"}</p>
         <h1 className="mt-2 text-3xl">{admin ? "Admin sign in" : mode === "login" ? "Welcome back" : "Create your account"}</h1>
         {admin && <p className="mt-2 text-sm text-mute">Restricted area. Sign-in attempts are logged.</p>}
         {mode === "login" && next && <p className="mt-2 text-sm text-mute">Log in to open the lab you requested.</p>}

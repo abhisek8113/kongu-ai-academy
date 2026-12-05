@@ -12,6 +12,8 @@ const items = [
   ["/admin/labs", "Laboratories"],
   ["/admin/announcements", "Announcements"],
   ["/admin/leads", "Leads"],
+  ["/admin/internships", "Internships"],
+  ["/admin/collaborations", "Collaborations"],
   ["/admin/batches", "Batches & enrolments"],
   ["/admin/certificates", "Certificates"],
 ];

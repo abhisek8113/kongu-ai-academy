@@ -50,3 +50,13 @@
   background-image: linear-gradient(rgba(167,176,195,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(167,176,195,.06) 1px, transparent 1px);
   background-size: 56px 56px;
 }
+
+/* Kongu A2 Technologies additions */
+.orb { position: absolute; border-radius: 9999px; filter: blur(60px); background: radial-gradient(circle, rgba(139,92,246,.45), rgba(56,107,255,.15) 60%, transparent 70%); animation: orb 14s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes orb { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-40px,30px,0) scale(1.15); } }
+.tile { @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition duration-300; }
+.tile:hover { transform: translateY(-4px); border-color: rgba(0,212,255,.35); box-shadow: 0 20px 60px -20px rgba(56,107,255,.45); }
+.tile-glow { position: absolute; inset: -40% -40% auto auto; width: 70%; aspect-ratio: 1; border-radius: 9999px; filter: blur(40px); opacity: .35; pointer-events: none; }
+.grad-violet { background: linear-gradient(100deg, #F7F9FF 5%, #C4B5FD 45%, #22D3EE 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } .tile:hover { transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }

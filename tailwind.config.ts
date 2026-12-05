@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Kongu AI Academy — premium dark system.
+// Kongu A2 Technologies — premium dark system.
 // Token names are kept from earlier versions so every page re-themes at once:
 // ink = primary text, mute = secondary text, rule/line = borders, cream/panel = surfaces, madder = brand blue.
 const config: Config = {

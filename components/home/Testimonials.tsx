@@ -21,7 +21,7 @@ export default function Testimonials() {
           <div>
             <p className="kicker">Proof you can check</p>
             <h2 className="mt-2 text-2xl">Every certificate is verifiable online.</h2>
-            <p className="mt-1 text-mute">Employers and colleges can confirm a Kongu AI Academy certificate with its ID.</p>
+            <p className="mt-1 text-mute">Employers and colleges can confirm a Kongu A2 Technologies certificate with its ID.</p>
           </div>
           <Link href="/verify" className="btn-ghost">Verify a certificate</Link>
         </div>

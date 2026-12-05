@@ -1,5 +1,5 @@
 "use client";
-// Kongu AI Academy — procedural "AI intelligence core".
+// Kongu A2 Technologies — procedural "AI intelligence core".
 // Everything is generated in code: no external models, textures or paid assets.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";

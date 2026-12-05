@@ -7,6 +7,8 @@ import LabsExplorer from "@/components/home/LabsExplorer";
 import EnquiryForm from "@/components/EnquiryForm";
 import Reveal from "@/components/Reveal";
 import Testimonials from "@/components/home/Testimonials";
+import { TechGrid } from "@/components/site/TechGrid";
+import { internships, engagements, BRAND } from "@/lib/company";
 
 const trust = [
   ["25", "practical learning labs"],
@@ -90,18 +92,19 @@ export default function Home() {
         <div className="absolute inset-y-0 right-[-35%] w-[110%] opacity-60 sm:right-[-15%] sm:opacity-100 lg:right-[-4%] lg:w-[62%]"><HeroScene /></div>
         <div className="wrap relative z-10 flex flex-1 items-center pb-12 pt-32 lg:pb-36">
           <div className="max-w-[640px]">
-            <p className="kicker">Kongu AI Academy · Coimbatore</p>
+            <p className="kicker">Kongu A2 Technologies · AI · Cloud · Data · Training</p>
             <h1 className="mt-5 text-[42px] leading-[1.03] sm:text-[64px]">
-              <span className="grad-text">Build the Skills to Engineer the Future of AI.</span>
+              <span className="grad-violet">Building the Future with Artificial Intelligence.</span>
             </h1>
             <p className="mt-6 max-w-[540px] text-lg text-mute">
-              Master Python, Data Science, Machine Learning and Generative AI through practical projects, real datasets and hands-on laboratory experiences.
+              Empowering students, professionals and organizations through Artificial Intelligence, Data Science, Cloud Computing and emerging technologies.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/#courses" className="btn-red">Explore Courses</Link>
-              <Link href="/#demo" className="btn-ghost">Book a Free Demo</Link>
+              <Link href="/technologies" className="btn-red">Explore Technologies</Link>
+              <Link href="/internships" className="btn-ghost">Explore Internships</Link>
+              <Link href="/collaborations#collaborate" className="btn-ghost">Partner With Us</Link>
             </div>
-            <p className="mt-6 font-display text-sm tracking-wide text-gold">Learn AI. Build Intelligence. Shape Tomorrow.</p>
+            <p className="mt-6 font-display text-sm tracking-[0.2em] text-gold">KONGU A2 TECHNOLOGIES</p>
           </div>
         </div>
         <div className="relative z-10 border-t border-white/10 bg-night/60 backdrop-blur-md lg:absolute lg:inset-x-0 lg:bottom-0">
@@ -125,12 +128,24 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* TECHNOLOGY ECOSYSTEM */}
+      <section id="technologies" className="section relative overflow-hidden">
+        <div className="orb left-[-10%] top-[10%] h-96 w-96" aria-hidden="true" />
+        <div className="wrap relative">
+          <div className="reveal grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+            <div><p className="kicker">Our technology ecosystem</p><h2 className="h-section mt-4">Twelve technologies. One connected ecosystem.</h2></div>
+            <p className="text-mute">We teach, research and build across the full AI lifecycle — from data and models to LLM agents and cloud deployment.</p>
+          </div>
+          <div className="mt-12"><TechGrid /></div>
+        </div>
+      </section>
+
       {/* ABOUT + JOURNEY */}
       <section id="about" className="section">
         <div className="wrap">
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div className="reveal">
-              <p className="kicker">About the academy</p>
+              <p className="kicker">About Kongu A2 Technologies</p>
               <h2 className="h-section mt-4">Education Beyond Theory. Intelligence Through Practice.</h2>
             </div>
             <p className="reveal text-lg text-mute">
@@ -217,6 +232,38 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* INTERNSHIPS */}
+      <section id="internships" className="section border-t border-rule bg-[radial-gradient(ellipse_at_10%_0%,rgba(139,92,246,.16),transparent_55%)]">
+        <div className="wrap">
+          <div className="reveal grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+            <div><p className="kicker">Internship programmes</p><h2 className="h-section mt-4">15 industry-oriented internship domains.</h2></div>
+            <div><p className="text-mute">Online, offline and hybrid internships. Every intern builds a real project with mentor guidance and earns a verifiable certificate.</p>
+              <div className="mt-5 flex flex-wrap gap-3"><Link href="/internships/apply" className="btn-red">Apply for Internship</Link><Link href="/internships" className="btn-ghost">All domains</Link></div></div>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-2.5">
+            {internships.map((i) => <Link key={i.slug} href={`/internships/${i.slug}`} className="reveal rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm backdrop-blur transition hover:border-cyan/50 hover:text-cyan">{i.title.replace(" Internship", "")}</Link>)}
+          </div>
+        </div>
+      </section>
+
+      {/* COLLABORATIONS */}
+      <section className="section border-t border-rule">
+        <div className="wrap">
+          <div className="glass reveal relative overflow-hidden p-8 sm:p-12">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_100%_0%,rgba(214,180,106,.2),transparent_55%)]" />
+            <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+              <div>
+                <p className="kicker text-gold">College collaborations</p>
+                <h2 className="mt-3 text-3xl sm:text-4xl">Training delivered across colleges in Tamil Nadu.</h2>
+                <p className="mt-4 text-mute">Featured: <span className="text-ink">{engagements[0].institution}</span> — {engagements[0].title}. {engagements[0].highlight}</p>
+                <p className="mt-3 text-sm text-mute">Also: {engagements.slice(1).map((e) => e.institution).join(" · ")}</p>
+              </div>
+              <div className="flex flex-wrap gap-3 lg:justify-end"><Link href="/collaborations#collaborate" className="btn-red">Invite Us to Your College</Link><Link href="/workshops#book" className="btn-ghost">Request a Workshop</Link></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -317,7 +364,7 @@ export default function Home() {
       <section className="section border-t border-rule">
         <div className="wrap">
           <div className="reveal max-w-2xl">
-            <p className="kicker">Why Kongu AI Academy</p>
+            <p className="kicker">Why Kongu A2 Technologies</p>
             <h2 className="h-section mt-4">Built around doing, not watching.</h2>
           </div>
           <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -373,9 +420,9 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
-        name: "Kongu AI Academy",
-        slogan: "Learn AI. Build Intelligence. Shape Tomorrow.",
-        url: "https://kongu-ai-academy.vercel.app",
+        name: "Kongu A2 Technologies",
+        slogan: BRAND.tagline,
+        url: process.env.NEXT_PUBLIC_SITE_URL || "https://kongu-ai-academy.vercel.app",
         email: "abhisekmurugesan@gmail.com",
         telephone: "+91-95145-24599",
         address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },

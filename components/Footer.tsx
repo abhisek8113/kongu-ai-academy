@@ -1,53 +1,42 @@
 import Link from "next/link";
-import { courses } from "@/lib/courseLabs";
-import { tracks } from "@/lib/labs";
 import { Logo } from "@/components/SiteNav";
+import { BRAND, internships } from "@/lib/company";
+
+const cols: [string, [string, string][]][] = [
+  ["Company", [["/about", "About Us"], ["/team", "Our Team"], ["/services", "Services"], ["/projects", "Projects & Research"], ["/contact", "Contact Us"]]],
+  ["Learn", [["/technologies", "Technologies"], ["/training", "Courses & Training"], ["/courses", "Learning Labs"], ["/resources", "Free resources"], ["/verify", "Verify a certificate"]]],
+  ["Partner", [["/workshops", "College Workshops"], ["/collaborations", "College Collaborations"], ["/corporate-training", "Corporate Training"], ["/internships", "Internships"], ["/internships/apply", "Apply for Internship"]]],
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-rule bg-[linear-gradient(180deg,#070B18,#0A1022)]">
-      <div className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+    <footer className="relative overflow-hidden border-t border-rule bg-[linear-gradient(180deg,#070B18,#0A0F24)]">
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-[#8B5CF6]/10 blur-3xl" />
+      <div className="wrap relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.3fr]">
         <div>
-          <div className="flex items-center gap-2.5"><Logo /><span className="font-display text-[15px] font-semibold tracking-[0.08em]">KONGU AI ACADEMY</span></div>
-          <p className="mt-4 max-w-xs text-sm text-mute">Practical AI, machine learning and data science training for students, colleges and teams across Tamil Nadu and India.</p>
-          <p className="mt-4 font-display text-sm text-gold">Learn AI. Build Intelligence. Shape Tomorrow.</p>
+          <div className="flex items-center gap-3"><Logo size={38} /><span className="font-display text-[15px] font-semibold leading-none tracking-[0.1em]">KONGU <span className="text-cyan">A2</span><span className="block pt-1 text-[10px] tracking-[0.32em] text-mute">TECHNOLOGIES</span></span></div>
+          <p className="mt-5 max-w-xs text-sm text-mute">An AI, technology, education and research company building practical skills and intelligent solutions from Coimbatore.</p>
+          <p className="mt-4 font-display text-sm text-gold">{BRAND.tagline}</p>
         </div>
-        <div>
-          <p className="kicker">Courses</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {courses.map((c) => <li key={c.slug}><Link className="text-mute hover:text-ink" href={`/courses/${c.slug}`}>{c.name}</Link></li>)}
-            <li><Link className="text-mute hover:text-ink" href="/#courses">All programmes</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="kicker">Labs</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link className="text-mute hover:text-ink" href="/#labs">All 25 Colab labs</Link></li>
-            {tracks.map((t) => <li key={t.slug}><Link className="text-mute hover:text-ink" href={`/labs/${t.slug}`}>{t.name}</Link></li>)}
-          </ul>
-        </div>
-        <div>
-          <p className="kicker">Training</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link className="text-mute hover:text-ink" href="/#institutions">College training</Link></li>
-            <li><Link className="text-mute hover:text-ink" href="/#corporate">Corporate training</Link></li>
-            <li><Link className="text-mute hover:text-ink" href="/programmes">Open programmes</Link></li>
-            <li><Link className="text-mute hover:text-ink" href="/verify">Verify a certificate</Link></li>
-          </ul>
-        </div>
+        {cols.map(([h, ls]) => (
+          <div key={h}><p className="kicker">{h}</p><ul className="mt-4 space-y-2 text-sm">{ls.map(([href, l]) => <li key={href}><Link className="text-mute hover:text-ink" href={href}>{l}</Link></li>)}</ul></div>
+        ))}
         <div className="text-sm">
           <p className="kicker">Contact</p>
           <ul className="mt-4 space-y-2">
-            <li><a className="text-mute hover:text-ink" href="https://wa.me/919514524599">WhatsApp · +91 95145 24599</a></li>
-            <li><a className="text-mute hover:text-ink" href="tel:+919514524599">Call · +91 95145 24599</a></li>
-            <li><a className="break-all text-mute hover:text-ink" href="mailto:abhisekmurugesan@gmail.com">abhisekmurugesan@gmail.com</a></li>
-            <li className="text-mute">Coimbatore, Tamil Nadu</li>
+            <li><a className="text-mute hover:text-ink" href={`https://wa.me/${BRAND.phoneRaw}`}>WhatsApp · {BRAND.phone}</a></li>
+            <li><a className="text-mute hover:text-ink" href={`tel:+${BRAND.phoneRaw}`}>Call · {BRAND.phone}</a></li>
+            <li><a className="break-all text-mute hover:text-ink" href={`mailto:${BRAND.email}`}>{BRAND.email}</a></li>
+            <li className="text-mute">{BRAND.city}</li>
           </ul>
-          <Link href="/#demo" className="btn-red mt-5 min-h-[40px] px-4 text-sm">Book Free Demo</Link>
+          <Link href="/internships/apply" className="btn-red mt-5 min-h-[40px] px-4 text-sm">Apply for Internship</Link>
         </div>
       </div>
-      <div className="wrap flex flex-wrap justify-between gap-3 border-t border-rule py-6 text-xs text-mute">
-        <span>© {new Date().getFullYear()} Kongu AI Academy. All rights reserved.</span>
+      <div className="wrap relative border-t border-rule py-5">
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mute">{internships.slice(0, 8).map((i) => <Link key={i.slug} href={`/internships/${i.slug}`} className="hover:text-ink">{i.title}</Link>)}</p>
+      </div>
+      <div className="wrap relative flex flex-wrap justify-between gap-3 border-t border-rule py-6 text-xs text-mute">
+        <span>© {new Date().getFullYear()} Kongu A2 Technologies. All rights reserved.</span>
         <span className="flex gap-5"><Link href="/privacy" className="hover:text-ink">Privacy policy</Link><Link href="/terms" className="hover:text-ink">Terms & conditions</Link><Link href="/admin-login" className="hover:text-ink">Admin</Link></span>
       </div>
     </footer>

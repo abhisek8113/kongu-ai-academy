@@ -4,7 +4,7 @@ import { paymentsEnabled } from "@/lib/payments";
 import Checkout, { LockedNotice } from "@/components/Checkout";
 
 export const revalidate = 60;
-export const metadata = { title: "Pricing", description: "Kongu AI Academy membership plans: one free demo lab, full lab access with a membership." };
+export const metadata = { title: "Pricing", description: "Kongu A2 Technologies membership plans: one free demo lab, full lab access with a membership." };
 const inr = (p: number) => "₹" + (p / 100).toLocaleString("en-IN");
 
 export default async function Pricing() {

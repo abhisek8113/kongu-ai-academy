@@ -5,22 +5,27 @@ import Footer from "@/components/Footer";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://kongu-ai-academy.vercel.app";
 
+const DESC = "Kongu A2 Technologies, Coimbatore — AI, Machine Learning, Data Science, Generative AI, LLM and Cloud training, industry-oriented internships, college workshops, corporate AI training and AI solutions.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Kongu AI Academy — AI, Machine Learning & Data Science Training in Coimbatore", template: "%s · Kongu AI Academy" },
-  description:
-    "Practical AI, Machine Learning, Python, Data Science, Generative AI and Power BI training in Coimbatore, Tamil Nadu. 25 hands-on Google Colab labs with real datasets, college workshops and faculty development programmes.",
-  keywords: ["AI training Coimbatore", "Artificial Intelligence training Tamil Nadu", "Machine Learning training", "Python training", "Data Science training", "AI workshops for colleges", "Faculty Development Programme", "Generative AI training", "Power BI training"],
+  title: { default: "Kongu A2 Technologies — AI Training, Internships & Solutions in Coimbatore", template: "%s · Kongu A2 Technologies" },
+  description: DESC,
+  keywords: ["AI Training in Coimbatore", "Artificial Intelligence Internship", "Machine Learning Internship", "Data Science Training", "Generative AI Training", "LLM Training", "Python Training", "Cloud Computing Training", "College AI Workshops", "Corporate AI Training", "AI Training in Tamil Nadu", "Online AI Internships in India", "Kongu A2 Technologies"],
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website", url: SITE, siteName: "Kongu AI Academy",
-    title: "Kongu AI Academy — Build Your Future in Artificial Intelligence",
-    description: "Hands-on AI, ML and Data Science training with 25 Colab labs and real datasets. Coimbatore, Tamil Nadu.",
-    locale: "en_IN",
-  },
-  twitter: { card: "summary_large_image", title: "Kongu AI Academy", description: "Learn AI. Build Intelligence. Shape Tomorrow." },
+  applicationName: "Kongu A2 Technologies",
+  openGraph: { type: "website", url: SITE, siteName: "Kongu A2 Technologies", title: "Kongu A2 Technologies — Building the Future with Artificial Intelligence", description: DESC, locale: "en_IN" },
+  twitter: { card: "summary_large_image", title: "Kongu A2 Technologies", description: "Building the Future with Artificial Intelligence." },
   robots: { index: true, follow: true },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
 };
+
+const ORG = {
+  "@context": "https://schema.org", "@type": "Organization", name: "Kongu A2 Technologies", url: SITE, logo: `${SITE}/icon.svg`,
+  email: "abhisekmurugesan@gmail.com", telephone: "+91-9514524599",
+  address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  description: DESC, sameAs: ["https://github.com/abhisek8113"],
+};
+const GA = process.env.NEXT_PUBLIC_GA_ID;
 
 export const viewport: Viewport = { themeColor: "#070B18", colorScheme: "dark" };
 
@@ -36,6 +41,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="flex min-h-screen flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }} />
+        {GA && <><script async src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} /><script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}');` }} /></>}
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-madder focus:px-4 focus:py-2">Skip to content</a>
         <Nav />
         <main id="main" className="flex-1 pt-[68px]">{children}</main>
