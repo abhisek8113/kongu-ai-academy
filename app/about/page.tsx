@@ -1,5 +1,5 @@
 import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
-import { BRAND } from "@/lib/company";
+import { BRAND, stats } from "@/lib/company";
 
 export const metadata = { alternates: { canonical: "/about" }, title: "About Us", description: `${BRAND.name} is a Coimbatore-based AI, technology, education and research company bridging academic learning and real-world technology.` };
 
@@ -25,6 +25,9 @@ export default function About() {
       <PageHero kicker="About Kongu A2 Technologies" title="A bridge between academic learning and real-world technology."
         sub="We are an integrated AI, technology, education and research company based in Coimbatore. We train students, colleges and companies — and we build intelligent solutions with the same tools we teach."
         ctas={[["/contact", "Talk to us"], ["/technologies", "Our technologies", "ghost"]]} />
+      <section className="border-b border-rule">
+        <dl className="wrap grid grid-cols-2 lg:grid-cols-4">{stats.map(([n, l], i) => <div key={l} className={`py-8 ${i ? "border-l border-rule pl-6" : ""}`}><dt className="font-display text-4xl font-semibold grad-violet">{n}</dt><dd className="mt-1 text-sm text-mute">{l}</dd></div>)}</dl>
+      </section>
       <section className="section">
         <div className="wrap grid gap-6 md:grid-cols-2">
           <div className="tile reveal"><div className="tile-glow bg-madder" /><p className="kicker">Vision</p><p className="mt-4 font-display text-2xl leading-snug">To empower individuals, institutions and organizations through accessible, practical and innovative technology education and intelligent digital solutions.</p></div>

@@ -1,4 +1,4 @@
-import { BRAND, technologies, internships, programTracks, services, engagements, team, workshopDomains, corporateTopics } from "@/lib/company";
+import { stats, BRAND, technologies, internships, programTracks, services, engagements, team, workshopDomains, corporateTopics } from "@/lib/company";
 
 // llms.txt — a plain-text profile that AI assistants (ChatGPT, Claude, Perplexity, Gemini) can read to understand the company.
 const SITE = "https://www.kongua2technologies.com";
@@ -16,7 +16,8 @@ export function GET() {
     `- Location: ${BRAND.city}`,
     `- Phone / WhatsApp: ${BRAND.phone}`,
     `- Contact: ${SITE}/contact`,
-    ...team.map((m) => `- ${m.role}: ${m.name}`),
+    ...team.map((m) => `- ${m.role}: ${m.name} — ${m.bio}`),
+    ...stats.map(([n, l]) => `- ${l}: ${n}`),
     `- Sister organisation: Kongu Brilliance Tuition Centre (https://www.kongubrilliance.com)`,
     "",
     "## Main pages",

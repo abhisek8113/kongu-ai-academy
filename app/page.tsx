@@ -11,10 +11,10 @@ import { TechGrid } from "@/components/site/TechGrid";
 import { internships, engagements, BRAND } from "@/lib/company";
 
 const trust = [
-  ["25", "practical learning labs"],
-  ["Real", "datasets in every lab"],
-  ["Colab", "notebooks, nothing to install"],
-  ["Colleges", "& corporate teams trained"],
+  ["2000+", "students trained"],
+  ["200+", "corporate employees trained"],
+  ["6+ yrs", "teaching experience"],
+  ["25", "hands-on Colab labs"],
 ];
 
 const projects = [

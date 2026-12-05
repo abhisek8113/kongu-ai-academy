@@ -190,9 +190,20 @@ export const projects = [
   { title: "Chat-with-your-PDFs", category: "RAG", problem: "Answer questions from long documents.", stack: ["LLM", "Embeddings", "Vector search"], overview: "Retrieval-augmented generation app over uploaded PDFs.", application: "Knowledge management", href: "/labs/ai-labs/ai-03" },
 ];
 
+export const stats: [string, string][] = [
+  ["2000+", "Students trained"],
+  ["200+", "Corporate employees trained"],
+  ["6+ yrs", "Teaching experience"],
+  ["15", "Internship domains"],
+];
+
 export const team = [
-  { name: "Abhisek M", role: "Founder & Lead Trainer", bio: "Data Science trainer and curriculum developer. M.Sc Statistics (PSG College of Arts and Science), B.Sc Mathematics. Trains college students, faculty and corporate teams in AI, data science and analytics." },
-  { name: "Aswini", role: "Co-Founder & Aptitude Trainer", bio: "Co-founder of Kongu A2 Technologies. Leads aptitude training — quantitative aptitude, logical reasoning and verbal ability for placement readiness." },
+  { name: "Abhisek M", role: "Founder & Lead Trainer", initials: "AM",
+    bio: "Data Science trainer and curriculum developer with 6+ years of teaching experience. Has trained 2000+ students and 200+ corporate employees in AI, data science and analytics across college and corporate programmes.",
+    creds: ["M.Sc Statistics — PSG College of Arts and Science", "B.Sc Mathematics", "Former Data Scientist / Data Science Trainer, Code Purple Vimix Technologies", "Programmes at KGiSL, Nandha, Kaleeswari and Kongunadu Arts and Science College", "Corporate trainer — data analytics & AI", "Curriculum developer — AI, ML, Power BI and AWS AI Practitioner (AIF-C01)", "Founder, Kongu Brilliance Tuition Centre (since 2021)"] },
+  { name: "Aswini", role: "Co-Founder & Aptitude Trainer", initials: "A",
+    bio: "Co-founder of Kongu A2 Technologies and CEO of Kongu Brilliance Tuition Centre. Leads aptitude and placement training — quantitative aptitude, logical reasoning and verbal ability.",
+    creds: ["Co-Founder, Kongu A2 Technologies", "CEO, Kongu Brilliance Tuition Centre", "Aptitude & placement training"] },
 ];
 
 export const nav: { label: string; href: string; children?: [string, string][] }[] = [
