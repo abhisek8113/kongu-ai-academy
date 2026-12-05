@@ -7,7 +7,7 @@ import { createClient, getUserAndProfile } from "@/lib/supabase/server";
 import { logActivity } from "@/lib/activity";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const origin = () => process.env.NEXT_PUBLIC_SITE_URL || headers().get("origin") || "https://kongu-ai-academy.vercel.app";
+const origin = () => process.env.NEXT_PUBLIC_SITE_URL || headers().get("origin") || "https://www.kongua2technologies.com";
 
 export async function signOut(): Promise<{ ok: true } | { error: string }> {
   const supabase = createClient();

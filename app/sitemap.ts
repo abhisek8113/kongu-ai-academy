@@ -3,7 +3,7 @@ import { courses } from "@/lib/courseLabs";
 import { tracks } from "@/lib/labs";
 import { technologies, internships } from "@/lib/company";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://kongu-ai-academy.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.kongua2technologies.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls = [

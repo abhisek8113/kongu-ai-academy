@@ -3,7 +3,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://kongu-ai-academy.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.kongua2technologies.com";
 
 const DESC = "Kongu A2 Technologies, Coimbatore — AI, Machine Learning, Data Science, Generative AI, LLM and Cloud training, industry-oriented internships, college workshops, corporate AI training and AI solutions.";
 export const metadata: Metadata = {
