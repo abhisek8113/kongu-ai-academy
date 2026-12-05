@@ -192,7 +192,7 @@ export const projects = [
 
 export const team = [
   { name: "Abhisek M", role: "Founder & Lead Trainer", bio: "Data Science trainer and curriculum developer. M.Sc Statistics (PSG College of Arts and Science), B.Sc Mathematics. Trains college students, faculty and corporate teams in AI, data science and analytics." },
-  { name: "Aswini", role: "Co-Founder", bio: "Co-founder of Kongu A2 Technologies." },
+  { name: "Aswini", role: "Co-Founder & Aptitude Trainer", bio: "Co-founder of Kongu A2 Technologies. Leads aptitude training — quantitative aptitude, logical reasoning and verbal ability for placement readiness." },
 ];
 
 export const nav: { label: string; href: string; children?: [string, string][] }[] = [
