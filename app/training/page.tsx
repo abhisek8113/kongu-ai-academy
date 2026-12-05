@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
 import { programTracks } from "@/lib/company";
 
-export const metadata = { title: "Courses & Training", description: "AI, Data Science, Generative AI, LLM, RAG, AI Agents, AWS, Azure, Google Cloud, Docker, Kubernetes and MLOps training in Coimbatore and online." };
+export const metadata = { alternates: { canonical: "/training" }, title: "Courses & Training", description: "AI, Data Science, Generative AI, LLM, RAG, AI Agents, AWS, Azure, Google Cloud, Docker, Kubernetes and MLOps training in Coimbatore and online." };
 
 const levelColor = { Beginner: "#2DD4BF", Intermediate: "#386BFF", Advanced: "#C084FC" } as const;
 

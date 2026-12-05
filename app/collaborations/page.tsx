@@ -4,7 +4,7 @@ import { engagements } from "@/lib/company";
 import { createClient } from "@supabase/supabase-js";
 
 export const revalidate = 300;
-export const metadata = { title: "College Collaborations", description: "Workshops and training conducted by Kongu A2 Technologies at Kongunadu Arts and Science College and other institutions. Partner with us for AI workshops and FDPs." };
+export const metadata = { alternates: { canonical: "/collaborations" }, title: "College Collaborations", description: "Workshops and training conducted by Kongu A2 Technologies at Kongunadu Arts and Science College and other institutions. Partner with us for AI workshops and FDPs." };
 
 async function fromDb() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return [];

@@ -2,7 +2,7 @@ import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
 import LeadForm from "@/components/site/LeadForm";
 import { workshopDomains } from "@/lib/company";
 
-export const metadata = { title: "College AI Workshops", description: "Hands-on AI, Python, Machine Learning, Generative AI, LLM, RAG, Cloud and Power BI workshops, seminars and FDPs for colleges in Coimbatore and Tamil Nadu." };
+export const metadata = { alternates: { canonical: "/workshops" }, title: "College AI Workshops", description: "Hands-on AI, Python, Machine Learning, Generative AI, LLM, RAG, Cloud and Power BI workshops, seminars and FDPs for colleges in Coimbatore and Tamil Nadu." };
 
 const formats = [
   ["Seminar", "90 minutes to half a day — inspiring overview with live demos."],

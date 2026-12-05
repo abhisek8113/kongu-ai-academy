@@ -6,7 +6,7 @@ import { internships, internshipModes, internshipDurations, FEE_NOTE } from "@/l
 export const generateStaticParams = () => internships.map((i) => ({ slug: i.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const i = internships.find((x) => x.slug === params.slug);
-  return i ? { title: i.title, description: `${i.description} Online, offline and hybrid ${i.title.toLowerCase()} in Coimbatore, Tamil Nadu.` } : {};
+  return i ? { alternates: { canonical: `/internships/${params.slug}` }, title: i.title, description: `${i.description} Online, offline and hybrid ${i.title.toLowerCase()} in Coimbatore, Tamil Nadu.` } : {};
 }
 
 export default function InternshipDetail({ params }: { params: { slug: string } }) {

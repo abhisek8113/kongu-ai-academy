@@ -2,7 +2,7 @@ import PageHero from "@/components/site/PageHero";
 import LeadForm from "@/components/site/LeadForm";
 import { BRAND } from "@/lib/company";
 
-export const metadata = { title: "Contact Us", description: "Contact Kongu A2 Technologies, Coimbatore — internships, college workshops, corporate training and technology services." };
+export const metadata = { alternates: { canonical: "/contact" }, title: "Contact Us", description: "Contact Kongu A2 Technologies, Coimbatore — internships, college workshops, corporate training and technology services." };
 
 export default function Contact() {
   const items = [

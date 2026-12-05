@@ -1,7 +1,7 @@
 import PageHero, { CtaBand } from "@/components/site/PageHero";
 import { team } from "@/lib/company";
 
-export const metadata = { title: "Our Team", description: "The people behind Kongu A2 Technologies." };
+export const metadata = { alternates: { canonical: "/team" }, title: "Our Team", description: "The people behind Kongu A2 Technologies." };
 
 export default function Team() {
   return (

@@ -1,7 +1,7 @@
 import PageHero, { CtaBand } from "@/components/site/PageHero";
 import { TechGrid } from "@/components/site/TechGrid";
 
-export const metadata = { title: "Technologies", description: "AI, Machine Learning, Deep Learning, Generative AI, LLMs, Agentic AI, NLP, Computer Vision, Data Science, Cloud, MLOps and Software Engineering at Kongu A2 Technologies." };
+export const metadata = { alternates: { canonical: "/technologies" }, title: "Technologies", description: "AI, Machine Learning, Deep Learning, Generative AI, LLMs, Agentic AI, NLP, Computer Vision, Data Science, Cloud, MLOps and Software Engineering at Kongu A2 Technologies." };
 
 export default function Technologies() {
   return (

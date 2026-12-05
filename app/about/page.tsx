@@ -1,7 +1,7 @@
 import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
 import { BRAND } from "@/lib/company";
 
-export const metadata = { title: "About Us", description: `${BRAND.name} is a Coimbatore-based AI, technology, education and research company bridging academic learning and real-world technology.` };
+export const metadata = { alternates: { canonical: "/about" }, title: "About Us", description: `${BRAND.name} is a Coimbatore-based AI, technology, education and research company bridging academic learning and real-world technology.` };
 
 const values = [
   ["Practical first", "Every concept is learned by building it — notebooks, apps and deployed projects."],

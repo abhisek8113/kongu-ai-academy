@@ -72,6 +72,8 @@ const faq = [
   ["How can I request a free demo?", "Fill in the demo form on this page. We reply within 48 hours with a date and a syllabus."],
 ];
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   const labCards = courses.flatMap((c) =>
     c.labs.map((l) => ({

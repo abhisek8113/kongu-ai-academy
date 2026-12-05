@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
 import { projects, projectCategories } from "@/lib/company";
 
-export const metadata = { title: "Projects & Research", description: "AI, machine learning, NLP, RAG and analytics projects built and demonstrated by Kongu A2 Technologies, plus student internship projects." };
+export const metadata = { alternates: { canonical: "/projects" }, title: "Projects & Research", description: "AI, machine learning, NLP, RAG and analytics projects built and demonstrated by Kongu A2 Technologies, plus student internship projects." };
 
 export default function Projects() {
   return (

@@ -2,7 +2,7 @@ import PageHero, { SectionHead } from "@/components/site/PageHero";
 import LeadForm from "@/components/site/LeadForm";
 import { services } from "@/lib/company";
 
-export const metadata = { title: "Technology Services", description: "AI application development, ML models, RAG chatbots, custom LLM solutions, dashboards, AI automation and cloud deployment by Kongu A2 Technologies." };
+export const metadata = { alternates: { canonical: "/services" }, title: "Technology Services", description: "AI application development, ML models, RAG chatbots, custom LLM solutions, dashboards, AI automation and cloud deployment by Kongu A2 Technologies." };
 
 export default function Services() {
   return (

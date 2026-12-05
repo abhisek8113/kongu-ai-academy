@@ -3,7 +3,7 @@ import PageHero, { CtaBand, SectionHead } from "@/components/site/PageHero";
 import { StatusCheck } from "@/components/site/InternshipForm";
 import { internships, internshipTypes, FEE_NOTE } from "@/lib/company";
 
-export const metadata = { title: "Internships", description: "AI, Machine Learning, Data Science, Generative AI, LLM, NLP, Computer Vision, Cloud, Full Stack and MLOps internships — online, offline and hybrid — from Kongu A2 Technologies, Coimbatore." };
+export const metadata = { alternates: { canonical: "/internships" }, title: "Internships", description: "AI, Machine Learning, Data Science, Generative AI, LLM, NLP, Computer Vision, Cloud, Full Stack and MLOps internships — online, offline and hybrid — from Kongu A2 Technologies, Coimbatore." };
 
 export default function Internships() {
   return (

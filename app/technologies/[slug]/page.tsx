@@ -6,7 +6,7 @@ import { technologies, internships } from "@/lib/company";
 export const generateStaticParams = () => technologies.map((t) => ({ slug: t.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const t = technologies.find((x) => x.slug === params.slug);
-  return t ? { title: `${t.name} Training & Solutions`, description: t.intro } : {};
+  return t ? { alternates: { canonical: `/technologies/${params.slug}` }, title: `${t.name} Training & Solutions`, description: t.intro } : {};
 }
 
 export default function Tech({ params }: { params: { slug: string } }) {

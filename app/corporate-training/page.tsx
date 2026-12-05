@@ -2,7 +2,7 @@ import PageHero, { SectionHead } from "@/components/site/PageHero";
 import LeadForm from "@/components/site/LeadForm";
 import { corporateTopics } from "@/lib/company";
 
-export const metadata = { title: "Corporate AI Training", description: "Customised corporate training in Generative AI, AI automation, LLM integration, data analytics, machine learning, cloud and Power BI for teams in Coimbatore and across India." };
+export const metadata = { alternates: { canonical: "/corporate-training" }, title: "Corporate AI Training", description: "Customised corporate training in Generative AI, AI automation, LLM integration, data analytics, machine learning, cloud and Power BI for teams in Coimbatore and across India." };
 
 const how = [["Discover", "We map your team's roles, tools and goals."], ["Design", "A custom syllabus using your kind of data and use cases."], ["Deliver", "Instructor-led, hands-on sessions — on-site or online."], ["Deploy", "Teams leave with working prototypes and playbooks."]];
 

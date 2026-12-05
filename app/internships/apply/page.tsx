@@ -1,7 +1,7 @@
 import PageHero from "@/components/site/PageHero";
 import InternshipForm from "@/components/site/InternshipForm";
 
-export const metadata = { title: "Apply for Internship", description: "Apply online for an AI, ML, Data Science, GenAI, Cloud or Full Stack internship at Kongu A2 Technologies." };
+export const metadata = { alternates: { canonical: "/internships/apply" }, title: "Apply for Internship", description: "Apply online for an AI, ML, Data Science, GenAI, Cloud or Full Stack internship at Kongu A2 Technologies." };
 
 export default function Apply() {
   return (
