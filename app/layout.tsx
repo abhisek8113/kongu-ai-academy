@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: SITE, siteName: "Kongu A2 Technologies", title: "Kongu A2 Technologies — Building the Future with Artificial Intelligence", description: DESC, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: "Kongu A2 Technologies", description: "Building the Future with Artificial Intelligence." },
   robots: { index: true, follow: true },
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
+  verification: { other: { "msvalidate.01": "EE0D6CA8B4144AFF06FF65CA82F950B4" } },
 };
 
 const ORG = {
