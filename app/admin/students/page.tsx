@@ -22,7 +22,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: { q
 
   return (
     <div>
-      <h1 className="text-[32px] font-semibold leading-tight">Students</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-[32px] font-semibold leading-tight">Students</h1><a href="/admin/students/export" className="btn-ghost min-h-[40px] px-4 text-sm">⬇ Export report (Excel/CSV)</a></div>
       <details className="mt-4" open={!rows?.length}>
         <summary className="btn-red inline-flex cursor-pointer list-none min-h-[40px] px-4 text-sm">+ Create student account</summary>
         <div className="mt-4 max-w-3xl"><CreateUserForm /></div>

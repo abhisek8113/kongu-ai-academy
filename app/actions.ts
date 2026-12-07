@@ -1,6 +1,6 @@
 "use server";
 
-import { notifyAdmin } from "@/lib/notify";
+import { notifyAdmin, sendUserEmail } from "@/lib/notify";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -38,6 +38,11 @@ export async function signIn(_: unknown, f: FormData) {
     return { error: "This account does not have administrator access." };
   }
   await logActivity(supabase, data.user, portal === "admin" ? "admin_login" : "login");
+  const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
+  await sendUserEmail(data.user.email, "New sign-in to your Kongu A2 Technologies account",
+    "A new login to your Kongu A2 Technologies account was detected.",
+    { Account: data.user.email ?? "", "Date & time (IST)": when, Device: (headers().get("user-agent") || "Unknown").slice(0, 160), Portal: portal === "admin" ? "Admin console" : "Student portal" },
+    { label: "Review my account", path: "/account/password" }, "If this was not you, reset your password immediately and contact us on WhatsApp.");
   const next = s(f, "next");
   const safe = next.startsWith("/") && !next.startsWith("//") ? next : "";
   redirect(portal === "admin" ? (safe.startsWith("/admin") ? safe : "/admin") : (safe && !safe.startsWith("/admin") ? safe : "/dashboard"));
@@ -103,6 +108,8 @@ export async function toggleLab(f: FormData) {
   if (done) await supabase.from("lab_progress").delete().eq("user_id", user.id).eq("lab_id", lab_id);
   else await supabase.from("lab_progress").upsert({ user_id: user.id, lab_id, submission_url: s(f, "submission_url") || null });
   await logActivity(supabase, user, done ? "lab_undo" : "lab_complete", { lab: lab_id, title: s(f, "title") || lab_id });
+  if (!done) await sendUserEmail(user.email, `Lab completed: ${s(f, "title") || lab_id}`, `Well done, ${profile?.full_name || "student"}! Your laboratory has been marked complete.`,
+    { Laboratory: s(f, "title") || lab_id, "Completed on": new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long" }) }, { label: "View my progress", path: "/dashboard" });
   revalidatePath(path);
   revalidatePath("/dashboard");
 }
@@ -116,6 +123,10 @@ export async function logColabOpen(lab: string, title: string) {
 async function requireAdmin() {
   const ctx = await getUserAndProfile();
   if (!ctx.user || ctx.profile?.role !== "admin") redirect("/dashboard");
+  if (process.env.ADMIN_MFA !== "off") {
+    const { data: aal } = await ctx.supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.currentLevel !== "aal2") redirect("/admin-2fa");
+  }
   return ctx;
 }
 
@@ -366,6 +377,7 @@ export async function submitTask(input: { lab: string; task: string; answer: str
   const { error } = await supabase.from("task_submissions").insert({ user_id: user.id, lab_id: String(input.lab).slice(0, 200), task_id: String(input.task).slice(0, 100), answer, output: input.output ? String(input.output).slice(0, 20000) : null, auto_passed: input.passed ?? null, status });
   if (error) return { error: "You need an active membership to submit for this lab." };
   await logActivity(supabase, user, "task_submit", { lab: input.lab, task: input.task, status });
+  if (status === "passed") await sendUserEmail(user.email, "Task passed ✔", "Your submission was automatically evaluated and passed.", { Laboratory: String(input.lab), Task: String(input.task), Result: "Passed" }, { label: "See my submissions", path: "/dashboard/submissions" });
   return { ok: true, status };
 }
 
@@ -375,6 +387,10 @@ export async function reviewSubmission(f: FormData) {
   if (!["approved", "rejected", "needs_work", "passed"].includes(status)) return;
   await supabase.from("task_submissions").update({ status, feedback: s(f, "feedback").slice(0, 4000) || null, reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq("id", id);
   await logActivity(supabase, user, "admin_review", { id, status });
+  const { data: sub } = await supabase.from("task_submissions").select("lab_id, task_id, user_id").eq("id", id).maybeSingle();
+  const { data: stu } = sub ? await supabase.from("profiles").select("email, full_name").eq("id", sub.user_id).maybeSingle() : { data: null };
+  if (stu) await sendUserEmail(stu.email, `Your submission was reviewed: ${status.replace("_", " ")}`, `Hi ${stu.full_name || "student"}, your trainer has reviewed your submission.`,
+    { Laboratory: sub!.lab_id, Task: sub!.task_id, Result: status.replace("_", " "), Feedback: s(f, "feedback").slice(0, 600) }, { label: "Open my submissions", path: "/dashboard/submissions" });
   revalidatePath("/admin/submissions");
 }
 

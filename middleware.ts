@@ -58,6 +58,12 @@ export async function middleware(request: NextRequest) {
     const { data: p } = await supabase.from("profiles").select("status, role").eq("id", user.id).maybeSingle();
     if (p?.status === "suspended" && p.role !== "admin") return redirect("/suspended");
   }
+  // Mandatory 2FA for the admin console (set ADMIN_MFA=off in Vercel only for emergency recovery).
+  if (user && (path.startsWith("/admin/") || path === "/admin") && process.env.ADMIN_MFA !== "off") {
+    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.currentLevel !== "aal2") return redirect("/admin-2fa");
+  }
+  if (!user && path === "/admin-2fa") return redirect("/admin-login");
   if (user && path === "/admin-login") return redirect("/admin");
   if (user && (path === "/login" || path === "/signup")) {
     const next = request.nextUrl.searchParams.get("next");
@@ -67,5 +73,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/courses/:path*", "/labs/:path*", "/playground/:path*", "/course-labs/:path*", "/dashboard/:path*", "/admin/:path*", "/notifications/:path*", "/account/:path*", "/login", "/signup", "/admin-login"],
+  matcher: ["/courses/:path*", "/labs/:path*", "/playground/:path*", "/course-labs/:path*", "/dashboard/:path*", "/admin/:path*", "/notifications/:path*", "/account/:path*", "/login", "/signup", "/admin-login", "/admin-2fa"],
 };

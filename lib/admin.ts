@@ -7,6 +7,10 @@ export async function requireAdminPage(path = "/admin") {
   const ctx = await getUserAndProfile();
   if (!ctx.user) redirect(`/login?next=${path}`);
   if (ctx.profile?.role !== "admin") redirect("/dashboard");
+  if (process.env.ADMIN_MFA !== "off") {
+    const { data: aal } = await ctx.supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.currentLevel !== "aal2") redirect("/admin-2fa");
+  }
   return ctx;
 }
 
