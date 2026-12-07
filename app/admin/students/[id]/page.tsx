@@ -1,5 +1,5 @@
 import { SetPasswordForm } from "@/components/AdminUserForms";
-import { grantAccess, revokeAccess } from "@/app/actions";
+import { grantAccess, revokeAccess, setRole, setStudentStatus } from "@/app/actions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdminPage, ago, fmtTime, labTitle } from "@/lib/admin";
@@ -122,6 +122,19 @@ async function AdminStudentExtras({ id, role }: { id: string; role: string }) {
           <input name="note" placeholder="Note / UPI ref" className="input w-40" />
           <button className="btn-red min-h-[40px] px-4 text-sm">Grant / extend</button>
         </form>
+        <div className="mt-5 rounded-xl border border-gold/40 p-4">
+          <p className="kicker">Access level</p>
+          <p className="mt-1 text-sm text-mute">Current: <b className="text-ink">{role === "admin" ? "Admin — full control" : live ? "Full lab access" : "Student — demo lab only"}</b></p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {role === "admin" ? (
+              <form action={setRole}><input type="hidden" name="id" value={id} /><input type="hidden" name="role" value="student" /><button className="btn-ghost min-h-[40px] px-3 text-sm">Remove admin</button></form>
+            ) : (<>
+              <form action={setStudentStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="approved" /><button className="btn-ghost min-h-[40px] px-3 text-sm">1 · Approve student</button></form>
+              <form action={grantAccess}><input type="hidden" name="user_id" value={id} /><input type="hidden" name="days" value="3650" /><input type="hidden" name="note" value="Full access (admin)" /><button className="btn-ghost min-h-[40px] px-3 text-sm">2 · Full lab access (10 yrs)</button></form>
+              <form action={setRole}><input type="hidden" name="id" value={id} /><input type="hidden" name="role" value="admin" /><button className="btn-red min-h-[40px] px-3 text-sm">3 · Make admin</button></form>
+            </>)}
+          </div>
+        </div>
         <ul className="mt-4 space-y-1 text-sm">
           {(subs ?? []).map((x: any) => <li key={x.id} className="flex flex-wrap items-center justify-between gap-2"><span>{x.source} · <span className="pill">{x.status}</span></span><span className="text-mute">{x.ends_at ? fmtTime(x.ends_at) : "—"}{["active", "trial"].includes(x.status) && <form action={revokeAccess} className="ml-2 inline"><input type="hidden" name="id" value={x.id} /><button className="text-xs text-[#FF8A8A] underline">Revoke</button></form>}</span></li>)}
         </ul>

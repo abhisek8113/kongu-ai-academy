@@ -297,6 +297,15 @@ export async function markNotificationsRead() {
   revalidatePath("/", "layout");
 }
 
+export async function setRole(f: FormData) {
+  const { supabase, user } = await requireAdmin();
+  const id = s(f, "id"), role = s(f, "role");
+  if (!["student", "admin"].includes(role) || id === user!.id) return;
+  await supabase.from("profiles").update({ role, ...(role === "admin" ? { status: "approved" } : {}) }).eq("id", id);
+  await logActivity(supabase, user, "admin_set_role", { target: id, role });
+  revalidatePath("/admin/students"); revalidatePath(`/admin/students/${id}`);
+}
+
 // ---------- Memberships, submissions, platform settings ----------
 export async function requestMembership(plan: string) {
   const supabase = createClient();
