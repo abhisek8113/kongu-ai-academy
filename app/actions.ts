@@ -1,5 +1,6 @@
 "use server";
 
+import { notifyAdmin } from "@/lib/notify";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -221,6 +222,7 @@ export async function createTicket(_: unknown, f: FormData) {
   }).select("id").single();
   if (error || !data) return { error: "We couldn't save your report. Please WhatsApp +91 95145 24599." };
   await logActivity(supabase, user, "ticket_new", { id: data.id, category, lab: s(f, "lab") });
+  await notifyAdmin(`${["High", "Critical"].includes(severity) ? "⚠ " : ""}Issue #${data.id}: ${category} (${severity})`, { Student: profile?.full_name || user.email || "", Lab: s(f, "lab"), Page: s(f, "page_url"), Description: description, Error: s(f, "error_message") }, `/admin/issues/${data.id}`);
   revalidatePath("/dashboard");
   return { ok: `Issue #${data.id} reported. You can follow it under Dashboard → My issues.`, id: data.id };
 }
@@ -452,6 +454,7 @@ export async function submitLead(_: unknown, f: FormData) {
   if (error) return { error: "We couldn't save your enquiry. Please WhatsApp +91 95145 24599 and we'll respond directly." };
   const { data: { user } } = await supabase.auth.getUser();
   await logActivity(supabase, user, "enquiry", { institution, interest, kind }, name);
+  await notifyAdmin(`New ${kind} enquiry: ${name}`, { Name: name, Phone: phone, Email: email, Institution: institution, Interest: interest, Participants: participants ?? "", Message: message ?? "" }, "/admin/leads");
   return { ok: "Thank you! Our team will contact you within 48 hours." };
 }
 
@@ -492,6 +495,7 @@ export async function applyInternship(_: unknown, f: FormData) {
   if (error) return { error: "We couldn't save your application. Please WhatsApp +91 95145 24599." };
   const { data: { user } } = await supabase.auth.getUser();
   await logActivity(supabase, user, "internship_apply", { domain, college, code: app_code }, name);
+  await notifyAdmin(`New internship application: ${name} (${domain})`, { Code: app_code, Name: name, Email: email, Phone: phone, College: college, Domain: domain, Mode: v("mode", 20), Duration: v("duration", 20), Resume: resume_path ? "Uploaded" : "Not attached", Notes: v("notes", 1500) }, "/admin/internships");
   return { ok: app_code };
 }
 

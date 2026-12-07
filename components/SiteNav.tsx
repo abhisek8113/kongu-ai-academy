@@ -57,6 +57,7 @@ export default function SiteNav({ user, isAdmin, unread = 0 }: { user: boolean; 
           ) : (
             <>
               <Link href="/login" className="px-2 text-[14px] text-mute hover:text-ink">Login</Link>
+              <Link href="/admin-login" className="px-2 text-[14px] text-gold hover:text-ink">Admin</Link>
             </>
           )}
           <Link href="/workshops#book" className="btn-ghost ml-1 min-h-[40px] px-3 text-[13.5px]">Book a Workshop</Link>
