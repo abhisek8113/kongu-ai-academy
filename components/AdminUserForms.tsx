@@ -10,7 +10,7 @@ function Btn({ label }: { label: string }) {
 
 function Credentials({ email, password, note }: { email: string; password: string; note?: string }) {
   const [copied, setCopied] = useState(false);
-  const text = `Kongu A2 Technologies login\nhttps://kongu-ai-academy.vercel.app/login\nEmail: ${email}\nPassword: ${password}`;
+  const text = `Kongu A2 Technologies login\nhttps://www.kongua2technologies.com/login\nEmail: ${email}\nPassword: ${password}`;
   return (
     <div className="rounded-xl border border-[#1f7a4d] bg-[#1f7a4d]/10 p-4">
       <p className="font-medium text-[#5fd39a]">Done — share these login details with the student now</p>

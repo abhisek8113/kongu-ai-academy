@@ -424,7 +424,7 @@ export default function Home() {
         "@type": "EducationalOrganization",
         name: "Kongu A2 Technologies",
         slogan: BRAND.tagline,
-        url: process.env.NEXT_PUBLIC_SITE_URL || "https://kongu-ai-academy.vercel.app",
+        url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.kongua2technologies.com",
         email: "abhisekmurugesan@gmail.com",
         telephone: "+91-95145-24599",
         address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
