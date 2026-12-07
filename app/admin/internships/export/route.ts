@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getUserAndProfile } from "@/lib/supabase/server";
+import { can } from "@/lib/roles";
 
 export const dynamic = "force-dynamic";
 const COLS = ["app_code", "created_at", "status", "name", "email", "phone", "college", "department", "degree", "current_year", "domain", "mode", "duration", "notes", "admin_note"];
@@ -7,7 +8,7 @@ const cell = (v: unknown) => { const s = v == null ? "" : String(v); return /[",
 
 export async function GET(req: NextRequest) {
   const { supabase, profile } = await getUserAndProfile();
-  if (profile?.role !== "admin") return new NextResponse("Forbidden", { status: 403 });
+  if (profile?.role !== "admin" || !can(profile?.staff_role, "internships")) return new NextResponse("Forbidden", { status: 403 });
   let q = supabase.from("internship_applications").select(COLS.join(",")).order("created_at", { ascending: false });
   const st = req.nextUrl.searchParams.get("status");
   if (st) q = q.eq("status", st);

@@ -1,4 +1,5 @@
 import { SetPasswordForm } from "@/components/AdminUserForms";
+import { STAFF_ROLES, roleLabel } from "@/lib/roles";
 import { grantAccess, revokeAccess, setRole, setStudentStatus } from "@/app/actions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,7 +38,7 @@ export default async function StudentDetail({ params }: { params: { id: string }
         <dt className="font-mono text-[13px] text-mute">Last active</dt><dd>{ago(p.last_seen_at)}</dd>
       </dl>
 
-      <AdminStudentExtras id={p.id} role={p.role} />
+      <AdminStudentExtras id={p.id} role={p.role} staffRole={p.staff_role} />
 
       <section className="mt-10">
         <h2 className="text-xl">Progress · {done.size} labs completed · {opened.size} opened</h2>
@@ -99,7 +100,7 @@ export default async function StudentDetail({ params }: { params: { id: string }
 }
 
 
-async function AdminStudentExtras({ id, role }: { id: string; role: string }) {
+async function AdminStudentExtras({ id, role, staffRole }: { id: string; role: string; staffRole?: string | null }) {
   const { createClient } = await import("@/lib/supabase/server");
   const sb = createClient();
   const [{ data: subs }, { data: pays }, { data: subm }, { data: tix }, { data: plans }] = await Promise.all([
@@ -124,16 +125,17 @@ async function AdminStudentExtras({ id, role }: { id: string; role: string }) {
         </form>
         <div className="mt-5 rounded-xl border border-gold/40 p-4">
           <p className="kicker">Access level</p>
-          <p className="mt-1 text-sm text-mute">Current: <b className="text-ink">{role === "admin" ? "Admin — full control" : live ? "Full lab access" : "Student — demo lab only"}</b></p>
+          <p className="mt-1 text-sm text-mute">Current: <b className="text-ink">{role === "admin" ? `Staff — ${roleLabel(staffRole)}` : live ? "Full lab access" : "Student — demo lab only"}</b></p>
           <div className="mt-3 flex flex-wrap gap-2">
             {role === "admin" ? (
-              <form action={setRole}><input type="hidden" name="id" value={id} /><input type="hidden" name="role" value="student" /><button className="btn-ghost min-h-[40px] px-3 text-sm">Remove admin</button></form>
+              <><form action={setRole} className="flex items-center gap-2"><input type="hidden" name="id" value={id} /><select name="role" defaultValue={role === "admin" ? (staffRole || "super") : "instructor"} className="input min-h-[40px] py-1 text-sm">{Object.entries(STAFF_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select><button className="btn-red min-h-[40px] px-3 text-sm">{role === "admin" ? "Change role" : "3 · Make staff"}</button></form><form action={setRole}><input type="hidden" name="id" value={id} /><input type="hidden" name="role" value="student" /><button className="btn-ghost min-h-[40px] px-3 text-sm">Remove staff access</button></form></>
             ) : (<>
               <form action={setStudentStatus}><input type="hidden" name="id" value={id} /><input type="hidden" name="status" value="approved" /><button className="btn-ghost min-h-[40px] px-3 text-sm">1 · Approve student</button></form>
               <form action={grantAccess}><input type="hidden" name="user_id" value={id} /><input type="hidden" name="days" value="3650" /><input type="hidden" name="note" value="Full access (admin)" /><button className="btn-ghost min-h-[40px] px-3 text-sm">2 · Full lab access (10 yrs)</button></form>
-              <form action={setRole}><input type="hidden" name="id" value={id} /><input type="hidden" name="role" value="admin" /><button className="btn-red min-h-[40px] px-3 text-sm">3 · Make admin</button></form>
+              <form action={setRole} className="flex items-center gap-2"><input type="hidden" name="id" value={id} /><select name="role" defaultValue={role === "admin" ? (staffRole || "super") : "instructor"} className="input min-h-[40px] py-1 text-sm">{Object.entries(STAFF_ROLES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select><button className="btn-red min-h-[40px] px-3 text-sm">{role === "admin" ? "Change role" : "3 · Make staff"}</button></form>
             </>)}
           </div>
+          <ul className="mt-3 space-y-0.5 text-xs text-mute">{Object.values(STAFF_ROLES).map((v) => <li key={v.label}><b className="text-ink">{v.label}:</b> {v.desc}</li>)}</ul>
         </div>
         <ul className="mt-4 space-y-1 text-sm">
           {(subs ?? []).map((x: any) => <li key={x.id} className="flex flex-wrap items-center justify-between gap-2"><span>{x.source} · <span className="pill">{x.status}</span></span><span className="text-mute">{x.ends_at ? fmtTime(x.ends_at) : "—"}{["active", "trial"].includes(x.status) && <form action={revokeAccess} className="ml-2 inline"><input type="hidden" name="id" value={x.id} /><button className="text-xs text-[#FF8A8A] underline">Revoke</button></form>}</span></li>)}

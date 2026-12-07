@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getUserAndProfile } from "@/lib/supabase/server";
+import { can, sectionOf } from "@/lib/roles";
 import { courseLabs } from "@/lib/courseLabs";
 import { allLabs } from "@/lib/labs";
 
@@ -7,6 +8,7 @@ export async function requireAdminPage(path = "/admin") {
   const ctx = await getUserAndProfile();
   if (!ctx.user) redirect(`/login?next=${path}`);
   if (ctx.profile?.role !== "admin") redirect("/dashboard");
+  if (path !== "/admin" && !can(ctx.profile?.staff_role, sectionOf(path))) redirect("/admin?denied=1");
   if (process.env.ADMIN_MFA !== "off") {
     const { data: aal } = await ctx.supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal?.currentLevel !== "aal2") redirect("/admin-2fa");

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { getUserAndProfile } from "@/lib/supabase/server";
+import { can } from "@/lib/roles";
 
 export const dynamic = "force-dynamic";
 const cell = (v: unknown) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; };
 
 export async function GET() {
   const { supabase, profile } = await getUserAndProfile();
-  if (profile?.role !== "admin") return new NextResponse("Forbidden", { status: 403 });
+  if (profile?.role !== "admin" || !can(profile?.staff_role, "students")) return new NextResponse("Forbidden", { status: 403 });
   const [{ data: people, error }, { data: prog }, { data: subs }] = await Promise.all([
     supabase.from("profiles").select("*").order("created_at", { ascending: false }),
     supabase.from("lab_progress").select("user_id"),

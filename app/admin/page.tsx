@@ -3,7 +3,7 @@ import { requireAdminPage, labTitle, TOTAL_LABS } from "@/lib/admin";
 import ActivityFeed from "@/components/ActivityFeed";
 import AutoRefresh from "@/components/AutoRefresh";
 
-export default async function AdminOverview() {
+export default async function AdminOverview({ searchParams }: { searchParams?: { denied?: string } }) {
   const { supabase } = await requireAdminPage();
   const day = new Date(Date.now() - 86400000).toISOString();
   const twoWeeks = new Date(Date.now() - 14 * 86400000).toISOString();
@@ -63,6 +63,7 @@ export default async function AdminOverview() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-[32px] font-semibold leading-tight">Overview</h1>
+        {searchParams?.denied && <p className="mt-2 rounded-lg border border-[#FF8A8A]/50 p-3 text-sm text-[#FF8A8A]">Your staff role doesn\u2019t include that section. Ask the Super Admin for access.</p>}
         <AutoRefresh />
       </div>
       <dl className="mt-6 grid grid-cols-2 border-l border-t border-rule sm:grid-cols-3 xl:grid-cols-5">

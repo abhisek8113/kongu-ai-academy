@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient, getUserAndProfile } from "@/lib/supabase/server";
 import { logActivity } from "@/lib/activity";
+import { can, STAFF_ROLES, type Section } from "@/lib/roles";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const origin = () => process.env.NEXT_PUBLIC_SITE_URL || headers().get("origin") || "https://www.kongua2technologies.com";
@@ -120,9 +121,10 @@ export async function logColabOpen(lab: string, title: string) {
   if (user) await logActivity(supabase, user, "colab_open", { lab, title });
 }
 
-async function requireAdmin() {
+async function requireAdmin(section: Section) {
   const ctx = await getUserAndProfile();
   if (!ctx.user || ctx.profile?.role !== "admin") redirect("/dashboard");
+  if (!can(ctx.profile?.staff_role, section)) redirect("/admin?denied=1");
   if (process.env.ADMIN_MFA !== "off") {
     const { data: aal } = await ctx.supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal?.currentLevel !== "aal2") redirect("/admin-2fa");
@@ -131,7 +133,7 @@ async function requireAdmin() {
 }
 
 export async function updateEnquiryStatus(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("leads");
   const status = s(f, "status");
   await supabase.from("enquiries").update({ status }).eq("id", Number(f.get("id")));
   await logActivity(supabase, user, "admin_lead", { lead: s(f, "name"), status });
@@ -139,7 +141,7 @@ export async function updateEnquiryStatus(f: FormData) {
 }
 
 export async function createBatch(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("batches");
   const title = s(f, "title");
   await supabase.from("batches").insert({
     title, track: s(f, "track"), institution: s(f, "institution") || null,
@@ -151,7 +153,7 @@ export async function createBatch(f: FormData) {
 }
 
 export async function toggleBatch(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("batches");
   const open = s(f, "open") === "1";
   await supabase.from("batches").update({ is_open: open }).eq("id", Number(f.get("id")));
   await logActivity(supabase, user, "admin_batch_toggle", { batch: s(f, "title"), open });
@@ -160,7 +162,7 @@ export async function toggleBatch(f: FormData) {
 }
 
 export async function updateEnrolment(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("batches");
   const status = s(f, "status");
   await supabase.from("enrolments").update({ status }).eq("id", Number(f.get("id")));
   await logActivity(supabase, user, "admin_enrolment", { student: s(f, "student"), batch: s(f, "batch"), status });
@@ -168,7 +170,7 @@ export async function updateEnrolment(f: FormData) {
 }
 
 export async function issueCertificate(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("certificates");
   const year = new Date().getFullYear();
   const id = `KAA-${year}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const recipient = s(f, "recipient_name"), programme = s(f, "programme");
@@ -180,7 +182,7 @@ export async function issueCertificate(f: FormData) {
 }
 
 export async function setStudentStatus(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("students_edit");
   const status = s(f, "status");
   if (!["approved", "rejected", "pending", "suspended"].includes(status)) return;
   const id = s(f, "id");
@@ -253,7 +255,7 @@ export async function replyToTicket(f: FormData) {
 }
 
 export async function updateTicket(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("issues");
   const id = Number(f.get("id"));
   const status = s(f, "status"), severity = s(f, "severity");
   const patch: Record<string, unknown> = {};
@@ -269,7 +271,7 @@ export async function updateTicket(f: FormData) {
 
 // ───────────── Labs: publishing + executions ─────────────
 export async function setLabPublished(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("labs");
   const lab_id = s(f, "lab_id"), published = s(f, "published") === "1";
   await supabase.from("lab_settings").upsert({ lab_id, published, updated_at: new Date().toISOString() });
   await logActivity(supabase, user, "admin_lab_publish", { lab: lab_id, title: s(f, "title"), published });
@@ -285,7 +287,7 @@ export async function logExecution(lab_id: string, ok: boolean, error: string | 
 
 // ───────────── Announcements + notifications ─────────────
 export async function saveAnnouncement(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("announcements");
   const id = Number(f.get("id")) || null;
   const title = s(f, "title").slice(0, 160), body = s(f, "body").slice(0, 4000);
   if (s(f, "delete") === "1" && id) {
@@ -309,10 +311,11 @@ export async function markNotificationsRead() {
 }
 
 export async function setRole(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("roles");
   const id = s(f, "id"), role = s(f, "role");
-  if (!["student", "admin"].includes(role) || id === user!.id) return;
-  await supabase.from("profiles").update({ role, ...(role === "admin" ? { status: "approved" } : {}) }).eq("id", id);
+  if (id === user!.id || !(role === "student" || role in STAFF_ROLES)) return;
+  const patch = role === "student" ? { role: "student", staff_role: null } : { role: "admin", staff_role: role === "super" ? null : role, status: "approved" };
+  await supabase.from("profiles").update(patch).eq("id", id);
   await logActivity(supabase, user, "admin_set_role", { target: id, role });
   revalidatePath("/admin/students"); revalidatePath(`/admin/students/${id}`);
 }
@@ -326,7 +329,7 @@ export async function requestMembership(plan: string) {
 }
 
 export async function grantAccess(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("subscriptions");
   const target = s(f, "user_id"), days = Math.min(Math.max(parseInt(s(f, "days")) || 30, 1), 3650);
   const plan = s(f, "plan_id") || null, note = s(f, "note").slice(0, 300) || null;
   const { data: cur } = await supabase.from("subscriptions").select("ends_at").eq("user_id", target).in("status", ["active", "trial"]).order("ends_at", { ascending: false }).limit(1).maybeSingle();
@@ -338,7 +341,7 @@ export async function grantAccess(f: FormData) {
 }
 
 export async function revokeAccess(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("subscriptions");
   const id = Number(s(f, "id"));
   const { data } = await supabase.from("subscriptions").update({ status: "cancelled", ends_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", id).select("user_id").single();
   await logActivity(supabase, user, "admin_revoke_access", { id, target: data?.user_id });
@@ -346,7 +349,7 @@ export async function revokeAccess(f: FormData) {
 }
 
 export async function savePlan(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("subscriptions");
   const id = s(f, "id"), rupees = Number(s(f, "price"));
   if (!/^[a-z0-9-]{2,40}$/.test(id) || !(rupees >= 0 && rupees <= 1000000)) return;
   const row = { id, name: s(f, "name").slice(0, 80) || id, description: s(f, "description").slice(0, 300), price_paise: Math.round(rupees * 100),
@@ -358,7 +361,7 @@ export async function savePlan(f: FormData) {
 }
 
 export async function setPublicLab(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("labs");
   const lab = s(f, "lab").slice(0, 200);
   if (!lab) return;
   await supabase.from("platform_settings").upsert({ key: "public_lab", value: lab, is_public: true, updated_at: new Date().toISOString() });
@@ -382,7 +385,7 @@ export async function submitTask(input: { lab: string; task: string; answer: str
 }
 
 export async function reviewSubmission(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("submissions");
   const id = Number(s(f, "id")), status = s(f, "status");
   if (!["approved", "rejected", "needs_work", "passed"].includes(status)) return;
   await supabase.from("task_submissions").update({ status, feedback: s(f, "feedback").slice(0, 4000) || null, reviewed_by: user.id, reviewed_at: new Date().toISOString() }).eq("id", id);
@@ -402,7 +405,7 @@ function strongPassword() {
 }
 
 export async function adminCreateUser(_: unknown, f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("students_edit");
   const email = s(f, "email").toLowerCase(), full_name = s(f, "full_name").slice(0, 120);
   const password = s(f, "password") || strongPassword();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Enter a valid email." };
@@ -434,7 +437,7 @@ export async function adminCreateUser(_: unknown, f: FormData) {
 }
 
 export async function adminSetPassword(_: unknown, f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("students_edit");
   const id = s(f, "user_id");
   const { data: prof } = await supabase.from("profiles").select("email, role").eq("id", id).maybeSingle();
   if (!prof) return { error: "Student not found." };
@@ -532,7 +535,7 @@ export async function checkApplication(_: unknown, f: FormData) {
 }
 
 export async function updateApplication(f: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase, user } = await requireAdmin("internships");
   const status = s(f, "status"), admin_note = s(f, "admin_note").slice(0, 1000) || null;
   await supabase.from("internship_applications").update({ status, admin_note, updated_at: new Date().toISOString() }).eq("id", Number(f.get("id")));
   await logActivity(supabase, user, "admin_application", { code: s(f, "code"), status });
@@ -540,7 +543,7 @@ export async function updateApplication(f: FormData) {
 }
 
 export async function saveCollaboration(f: FormData) {
-  const { supabase } = await requireAdmin();
+  const { supabase } = await requireAdmin("collaborations");
   const row = {
     institution: s(f, "institution").slice(0, 160), city: s(f, "city") || null, title: s(f, "title").slice(0, 200),
     detail: s(f, "detail").slice(0, 2000) || null, held_on: s(f, "held_on") || null,
@@ -554,7 +557,7 @@ export async function saveCollaboration(f: FormData) {
 }
 
 export async function deleteCollaboration(f: FormData) {
-  const { supabase } = await requireAdmin();
+  const { supabase } = await requireAdmin("collaborations");
   await supabase.from("collaborations").delete().eq("id", Number(f.get("id")));
   revalidatePath("/admin/collaborations"); revalidatePath("/collaborations");
 }

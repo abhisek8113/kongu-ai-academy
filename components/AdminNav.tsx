@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { sectionOf } from "@/lib/roles";
 
 const items = [
   ["/admin", "Overview"],
@@ -18,11 +19,11 @@ const items = [
   ["/admin/certificates", "Certificates"],
 ];
 
-export default function AdminNav() {
+export default function AdminNav({ allowed }: { allowed: string[] }) {
   const path = usePathname();
   return (
     <nav className="mt-5 flex gap-x-5 gap-y-1 overflow-x-auto border-b border-rule pb-2 lg:flex-col lg:border-b-0 lg:border-l lg:pb-0">
-      {items.map(([href, label]) => {
+      {items.filter(([href]) => allowed.includes(sectionOf(href))).map(([href, label]) => {
         const on = href === "/admin" ? path === href : path.startsWith(href);
         return (
           <Link
