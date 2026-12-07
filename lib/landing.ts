@@ -92,7 +92,7 @@ export const landings: Landing[] = [
     title: "Aptitude Training in Coimbatore — Placement Preparation",
     description: "Aptitude and placement training in Coimbatore: quantitative aptitude, logical reasoning and verbal ability for campus placements and competitive exams.",
     h1: "Aptitude & Placement Training in Coimbatore",
-    intro: "Get placement-ready. Our aptitude training, led by co-founder Aswini, covers quantitative aptitude, logical reasoning and verbal ability with timed practice tests.",
+    intro: "Get placement-ready. Our aptitude training, led by our founder Aswini R, covers quantitative aptitude, logical reasoning and verbal ability with timed practice tests.",
     points: [["Placement focused", "Patterns used in campus recruitment tests."], ["Timed practice", "Regular mock tests with analysis."], ["Shortcut methods", "Faster solving techniques for every topic."], ["College batches", "Available as on-campus programmes."]],
     topics: ["Quantitative aptitude", "Logical reasoning", "Verbal ability", "Data interpretation", "Mock tests"],
     faq: [["Who is it for?", "Final and pre-final year students preparing for placements."], ["Can colleges book it?", "Yes, as on-campus placement training."], ["Online available?", "Yes."]],

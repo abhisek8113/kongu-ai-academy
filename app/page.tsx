@@ -338,12 +338,12 @@ export default function Home() {
               <span className="font-display text-[88px] font-semibold text-ink/90">AM</span>
             </div>
             <div className="gold-rule absolute inset-x-6 bottom-16" />
-            <p className="absolute inset-x-0 bottom-6 text-center font-display text-sm tracking-wide text-gold">Founder & Lead Trainer</p>
+            <p className="absolute inset-x-0 bottom-6 text-center font-display text-sm tracking-wide text-gold">CEO & Lead Trainer</p>
           </div>
           <div className="reveal">
             <p className="kicker">Your instructor</p>
             <h2 className="h-section mt-4">Abhisek M</h2>
-            <p className="mt-2 text-lg text-gold">Founder & Lead Trainer</p>
+            <p className="mt-2 text-lg text-gold">CEO & Lead Trainer</p>
             <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {[
                 ["Academic background", "M.Sc. Statistics, PSG College of Arts and Science"],
@@ -428,7 +428,8 @@ export default function Home() {
         email: "abhisekmurugesan@gmail.com",
         telephone: "+91-95145-24599",
         address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-        founder: { "@type": "Person", name: "Abhisek M", jobTitle: "Founder & Lead Trainer" },
+        founder: { "@type": "Person", name: "Aswini R", jobTitle: "Founder" },
+        employee: [{ "@type": "Person", name: "Abhisek M", jobTitle: "CEO & Lead Trainer" }],
       }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "FAQPage",

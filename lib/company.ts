@@ -149,7 +149,7 @@ export const engagements: Engagement[] = [
   { institution: "Kongunadu Arts and Science College (KASC)", city: "Coimbatore",
     title: "Hands-on Python Pandas workshop — IT Department",
     detail: "Practical workshop for IT Department students covering pandas data handling, with live demonstrations and hands-on implementation.",
-    highlight: "Our founder's own undergraduate college — returning to train the next batch of students." },
+    highlight: "Our CEO's own undergraduate college — returning to train the next batch of students." },
   { institution: "Nandha College", title: "Technical training programmes", detail: "AI and data training delivered to students." },
   { institution: "KGiSL", city: "Coimbatore", title: "Technical training programmes", detail: "AI and data training delivered to students." },
   { institution: "Kaleeswari College", title: "Technical training programmes", detail: "AI and data training delivered to students." },
@@ -198,12 +198,12 @@ export const stats: [string, string][] = [
 ];
 
 export const team = [
-  { name: "Abhisek M", role: "Founder & Lead Trainer", initials: "AM",
+  { name: "Abhisek M", role: "CEO & Lead Trainer", initials: "AM",
     bio: "Data Science trainer and curriculum developer with 6+ years of teaching experience. Has trained 2000+ students and 200+ corporate employees in AI, data science and analytics across college and corporate programmes.",
     creds: ["M.Sc Statistics — PSG College of Arts and Science", "B.Sc Mathematics", "Former Data Scientist / Data Science Trainer, Code Purple Vimix Technologies", "Programmes at KGiSL, Nandha, Kaleeswari and Kongunadu Arts and Science College", "Corporate trainer — data analytics & AI", "Curriculum developer — AI, ML, Power BI and AWS AI Practitioner (AIF-C01)", "Founder, Kongu Brilliance Tuition Centre (since 2021)"] },
-  { name: "Aswini", role: "Co-Founder & Aptitude Trainer", initials: "A",
-    bio: "Co-founder of Kongu A2 Technologies and CEO of Kongu Brilliance Tuition Centre. Leads aptitude and placement training — quantitative aptitude, logical reasoning and verbal ability.",
-    creds: ["Co-Founder, Kongu A2 Technologies", "CEO, Kongu Brilliance Tuition Centre", "Aptitude & placement training"] },
+  { name: "Aswini R", role: "Founder & Aptitude Trainer", initials: "A",
+    bio: "Founder of Kongu A2 Technologies and CEO of Kongu Brilliance Tuition Centre. Leads aptitude and placement training — quantitative aptitude, logical reasoning and verbal ability.",
+    creds: ["Founder, Kongu A2 Technologies", "CEO, Kongu Brilliance Tuition Centre", "Aptitude & placement training"] },
 ];
 
 export const nav: { label: string; href: string; children?: [string, string][] }[] = [

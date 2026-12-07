@@ -2,7 +2,7 @@ import PageHero, { CtaBand } from "@/components/site/PageHero";
 import JsonLd, { crumbs } from "@/components/site/JsonLd";
 import { team, stats } from "@/lib/company";
 
-export const metadata = { alternates: { canonical: "/team" }, title: "Our Team — Founders & Trainers", description: "Meet Abhisek M (Founder & Lead Trainer, 2000+ students and 200+ corporate employees trained) and Aswini (Co-Founder & Aptitude Trainer) of Kongu A2 Technologies, Coimbatore." };
+export const metadata = { alternates: { canonical: "/team" }, title: "Our Team — Founders & Trainers", description: "Meet Aswini R (Founder & Aptitude Trainer) and Abhisek M (CEO & Lead Trainer, 2000+ students and 200+ corporate employees trained) of Kongu A2 Technologies, Coimbatore." };
 
 const SITE = "https://www.kongua2technologies.com";
 

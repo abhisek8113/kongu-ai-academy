@@ -24,8 +24,8 @@ const ORG = {
   address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
   description: DESC, sameAs: ["https://github.com/abhisek8113", "https://www.kongubrilliance.com"],
   alternateName: ["Kongu A2", "KA2 Technologies", "Kongu A2 Tech"], areaServed: ["Coimbatore", "Tamil Nadu", "India"],
-  founder: { "@type": "Person", name: "Abhisek M", jobTitle: "Founder & Lead Trainer", alumniOf: "PSG College of Arts and Science", description: "Data Science trainer with 6+ years of experience; trained 2000+ students and 200+ corporate employees." },
-  employee: [{ "@type": "Person", name: "Abhisek M", jobTitle: "Founder & Lead Trainer" }, { "@type": "Person", name: "Aswini", jobTitle: "Co-Founder & Aptitude Trainer" }],
+  founder: { "@type": "Person", name: "Aswini R", jobTitle: "Founder & Aptitude Trainer" },
+  employee: [{ "@type": "Person", name: "Abhisek M", jobTitle: "CEO & Lead Trainer", alumniOf: "PSG College of Arts and Science", description: "Data Science trainer with 6+ years of experience; trained 2000+ students and 200+ corporate employees." }, { "@type": "Person", name: "Aswini R", jobTitle: "Founder & Aptitude Trainer" }],
   knowsAbout: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Generative AI", "Large Language Models", "Agentic AI", "NLP", "Computer Vision", "Data Science", "Cloud Computing", "MLOps", "Power BI", "Aptitude Training"],
 };
 const SITE_LD = { "@context": "https://schema.org", "@type": "WebSite", name: "Kongu A2 Technologies", alternateName: "Kongu A2", url: SITE };
