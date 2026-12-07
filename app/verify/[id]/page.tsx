@@ -20,6 +20,7 @@ export default async function VerifyId({ params }: { params: { id: string } }) {
           <p className="mt-2 text-lg">completed <b>{cert.programme}</b></p>
           <p className="mt-1 text-mute">{cert.institution ? `${cert.institution} · ` : ""}Issued {cert.issued_on} by Kongu A2 Technologies</p>
           <p className="mt-4 text-sm text-mute">Certificate ID {cert.id}</p>
+          <Link href={`/certificate/${cert.id}`} className="btn-red mt-4 inline-flex">View / download certificate</Link>
         </div>
       ) : (
         <div className="card border-2 border-red-700">

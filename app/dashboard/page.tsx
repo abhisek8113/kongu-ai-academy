@@ -66,6 +66,7 @@ export default async function Dashboard() {
         <div>
           <p className="kicker">Student dashboard</p>
           <h1 className="mt-2 text-[36px] leading-tight">Welcome{profile?.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}</h1>
+          <a href="/dashboard/report" className="btn-ghost mt-3 inline-flex min-h-[40px] px-4 text-sm">⬇ Download progress report (PDF)</a>
           <p className="mt-1 text-mute">{profile?.institution ? `${profile.institution} · ` : ""}{user.email}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -156,7 +157,7 @@ export default async function Dashboard() {
             <h2 className="text-lg">Programmes & certificates</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {(enrolments ?? []).map((e: any) => <li key={e.id} className="flex justify-between gap-2"><span>{e.batches?.title}</span><span className="pill">{e.status}</span></li>)}
-              {(certs ?? []).map((c: any) => <li key={c.id}><Link href={`/verify/${c.id}`} className="underline">{c.programme}</Link> <span className="font-mono text-[11px] text-mute">{c.id}</span></li>)}
+              {(certs ?? []).map((c: any) => <li key={c.id}><Link href={`/certificate/${c.id}`} className="underline">{c.programme}</Link> <span className="font-mono text-[11px] text-mute">{c.id}</span></li>)}
               {!enrolments?.length && !certs?.length && <li className="text-mute">None yet. <Link href="/programmes" className="text-ink underline">See open programmes</Link>.</li>}
             </ul>
           </section>
