@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { createClient, getUserAndProfile } from "@/lib/supabase/server";
 import { logActivity } from "@/lib/activity";
 import { can, STAFF_ROLES, type Section } from "@/lib/roles";
+import { studentOtpEnabled, sendLoginOtp } from "@/lib/otp";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const origin = () => process.env.NEXT_PUBLIC_SITE_URL || headers().get("origin") || "https://www.kongua2technologies.com";
@@ -46,6 +47,10 @@ export async function signIn(_: unknown, f: FormData) {
     { label: "Review my account", path: "/account/password" }, "If this was not you, reset your password immediately and contact us on WhatsApp.");
   const next = s(f, "next");
   const safe = next.startsWith("/") && !next.startsWith("//") ? next : "";
+  if (portal === "student" && studentOtpEnabled()) {
+    await sendLoginOtp(data.user.id, data.user.email, null);
+    redirect(`/verify-login${safe && !safe.startsWith("/admin") ? `?next=${encodeURIComponent(safe)}` : ""}`);
+  }
   redirect(portal === "admin" ? (safe.startsWith("/admin") ? safe : "/admin") : (safe && !safe.startsWith("/admin") ? safe : "/dashboard"));
 }
 

@@ -64,6 +64,12 @@ export async function middleware(request: NextRequest) {
     if (aal?.currentLevel !== "aal2") return redirect("/admin-2fa");
   }
   if (!user && path === "/admin-2fa") return redirect("/admin-login");
+  // Student email OTP gate (only when enabled): a pending code blocks the student area until verified.
+  if (user && process.env.STUDENT_EMAIL_OTP === "on" && (isAccount || lab) && !path.startsWith("/admin")) {
+    const { data: pending } = await supabase.rpc("login_otp_pending");
+    if (pending) return redirect("/verify-login", `?next=${encodeURIComponent(back)}`);
+  }
+  if (!user && path === "/verify-login") return redirect("/login");
   if (user && path === "/admin-login") return redirect("/admin");
   if (user && (path === "/login" || path === "/signup")) {
     const next = request.nextUrl.searchParams.get("next");
@@ -73,5 +79,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/courses/:path*", "/labs/:path*", "/playground/:path*", "/course-labs/:path*", "/dashboard/:path*", "/admin/:path*", "/notifications/:path*", "/account/:path*", "/login", "/signup", "/admin-login", "/admin-2fa"],
+  matcher: ["/courses/:path*", "/labs/:path*", "/playground/:path*", "/course-labs/:path*", "/dashboard/:path*", "/admin/:path*", "/notifications/:path*", "/account/:path*", "/login", "/signup", "/admin-login", "/admin-2fa", "/verify-login"],
 };
