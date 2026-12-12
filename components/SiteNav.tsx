@@ -98,13 +98,7 @@ export default function SiteNav({ user, isAdmin, unread = 0 }: { user: boolean; 
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <defs>
-        <linearGradient id="ka2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#386BFF" /><stop offset=".55" stopColor="#8B5CF6" /><stop offset="1" stopColor="#00D4FF" /></linearGradient>
-      </defs>
-      <path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#0C1328" stroke="url(#ka2)" strokeWidth="1.6" />
-      <path d="M13 12v16M13 20l8-8M16.2 17l5.8 11" stroke="url(#ka2)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <path d="M24.5 17.5a2.6 2.6 0 1 1 4.6 1.7l-4.8 5.3h5.4" stroke="#F7F9FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx="20" cy="2" r="1.6" fill="#00D4FF" /><circle cx="35.6" cy="29" r="1.6" fill="#8B5CF6" /><circle cx="4.4" cy="29" r="1.6" fill="#386BFF" />
+      <defs><linearGradient id="ka2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#22D3EE"/><stop offset="1" stopColor="#8B5CF6"/></linearGradient></defs><path d="M20 2.3l15.2 8.8v17.7L20 37.6 4.8 28.8V11.1z" fill="none" stroke="url(#ka2)" strokeWidth="2" strokeLinejoin="miter"/><text x="20" y="25.2" textAnchor="middle" fontFamily="Inter, Arial, Helvetica, sans-serif" fontWeight="800" fontSize="13.5" letterSpacing="-0.3" fill="url(#ka2)">A2</text><circle cx="20" cy="2.3" r="1.8" fill="#22D3EE"/><circle cx="4.8" cy="28.8" r="1.8" fill="#6366F1"/><circle cx="35.2" cy="28.8" r="1.8" fill="#8B5CF6"/>
     </svg>
   );
 }
